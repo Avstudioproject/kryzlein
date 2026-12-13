@@ -20,7 +20,68 @@ nav{gap:12px}nav .outline{padding:7px 12px}.brand{font-size:20px}
 h1{font-size:clamp(53px,15vw,78px)}summary{font-size:25px}
 }
 @media(max-width:370px){nav a[href="#polish"]{display:none}.intro a{padding:10px}}
-</style></head><body id="top"><header><a class="brand" href="#top"><i class="mark"></i>Orbit Ritual</a><nav><a href="#services">Our services</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">First visit</a></nav></header><main><section class="hero"><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">Massage & nail studio</span><h1>A little time<br><em>for you.</em></h1><p>Unwind with a massage, refresh your nails, or make time for both. Take a look around and find what feels good today.</p><a class="pill" href="#services">Explore services</a><a class="outline" href="#polish">Try a shade</a></div><button class="motion"></button></section><section class="menu" id="services"><span class="caption">Pick your moment of care</span><div class="top"><h2>Our services</h2><div class="filters" aria-label="Filter services"></div></div><div id="rows"></div><details id="finishes"><summary>Gel or classic polish?</summary><p>Choose gel for a glossy finish cured under a lamp. Choose classic polish for an air-dried finish that makes at-home color changes easier.</p></details></section><section class="lab" id="polish"><div class="controls"><span class="caption">Interactive color studio</span><h2>The polish lab</h2><p>Try a color, switch the shine, and tilt the samples. These shades are inspiration for your visit. Actual colors may vary.</p><fieldset><legend>Choose a shade</legend><div class="shades"></div></fieldset><fieldset><legend>Preview a finish</legend><div class="finish"><button aria-pressed="true">Gel</button><button aria-pressed="false">Classic polish</button></div></fieldset><label for="tilt">Tilt the samples</label><input id="tilt" type="range" min="-35" max="35" value="-18"></div><div class="display"><div aria-hidden="true" class="tips"><i class="tip"></i><i class="tip"></i><i class="tip"></i><i class="tip"></i><i class="tip"></i></div><output aria-live="polite"></output></div></section><section id="visit"><div><span class="caption">Your first visit</span><h2>Come as you are.</h2><p>It’s fine to arrive with questions. A favorite color, a place you’d like us to focus on, or a simple wish for some quiet is enough to get started.</p></div>
+
+#inspo{padding:64px 6%;background:#e3f2ea;color:#0b4641}
+#inspo .caption{color:#205f56}
+#inspo .top{align-items:center}
+#inspo p{margin:8px 0 20px}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px;margin:24px 0}
+#gallery article{position:relative;min-width:0}
+.look{padding:0;border:none;background:none;display:block;width:100%;text-align:left}
+.photo{overflow:hidden;display:block;border-radius:18px;background:#bddbce;aspect-ratio:1.04}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.look:hover img,.look:focus-visible img{transform:scale(1.06)}
+.look strong{display:block;font:normal clamp(22px,2.1vw,32px) Georgia,serif;margin-top:12px}
+.look small{font-size:14px;color:#38605a}
+.heart,#closeLook{border:0;background:#fffaf0;color:#06564e;position:absolute;top:12px;right:12px;border-radius:100%;width:44px;height:44px;font-size:26px;line-height:1}
+.heart[aria-pressed=true]{background:#07594e;color:white}
+#inspo .outline{border-color:#206b60}
+#inspo .filters button{border-color:#76a397}
+#inspo .filters [aria-pressed=true]{background:#07695e;color:white}
+#credit{font-size:14px}
+dialog{border:0;padding:0;border-radius:22px;color:#10463d;background:#fffaf0;width:min(850px,94vw);max-height:90dvh}
+dialog::backdrop{background:#022d29bb;backdrop-filter:blur(7px)}
+.expanded{display:grid;grid-template-columns:1.15fr 1fr}
+.expanded img{width:100%;height:100%;max-height:84dvh;object-fit:contain;background:#d7e9e1}
+.description{align-self:center;padding:55px 28px 30px}
+.description h3{font-size:40px;line-height:1.1}
+.description p{margin:18px 0}
+.description button,.description a{margin:6px 5px 6px 0}
+.description .pill{background:#085e56;color:white}
+#pattern{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#pattern button{padding:6px 14px;border:1px solid #97cbbd;background:transparent;border-radius:24px}
+#pattern [aria-pressed=true]{background:#daf3e6;color:#104039}
+.tip{overflow:hidden}
+.tip:after{content:'';position:absolute;inset:0;border-radius:inherit}
+[data-art="French"] .tip:after{border-top:14px solid #fff8ec}
+[data-art="Shimmer"] .tip:after{background:radial-gradient(circle,#ffe6ae 1px,transparent 1.5px) 0 0/11px 13px,radial-gradient(circle,#fff9 1px,transparent 1.6px) 4px 3px/9px 8px;mask-image:linear-gradient(black,transparent)}
+[data-art="Floral"] .tip:nth-child(even):after{content:'✿';display:grid;place-items:center;color:#fff7e5;font-size:clamp(25px,3vw,44px);transform:rotate(20deg)}
+[data-art="Speckle"] .tip:after{background:radial-gradient(ellipse,#193c38 1.6px,transparent 2px) 0 0/16px 19px,radial-gradient(circle,#fea45e 2px,transparent 2.5px) 6px 5px/24px 27px}
+@media(max-width:850px){#gallery{grid-template-columns:repeat(2,1fr);gap:22px 12px}nav{gap:14px}}
+@media(max-width:700px){nav a[href="#polish"]{display:none}nav a[href="#inspo"]{display:block}#inspo{padding:38px 5%}.expanded{display:block}.expanded img{height:39dvh}.description{padding:20px}.description h3{font-size:31px}.heart{top:6px;right:6px;width:38px;height:38px}.photo{aspect-ratio:.8}.look small{font-size:13px}.look strong{font-size:21px}.description p{margin:10px 0}}
+@media(prefers-reduced-motion:reduce){.photo img{transition:none}}
+</style></head><body id="top"><header><a class="brand" href="#top"><i class="mark"></i>Orbit Ritual</a><nav><a href="#services">Our services</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">First visit</a></nav></header><main><section class="hero"><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">Massage & nail studio</span><h1>A little time<br><em>for you.</em></h1><p>Unwind with a massage, refresh your nails, or make time for both. Take a look around and find what feels good today.</p><a class="pill" href="#services">Explore services</a><a class="outline" href="#inspo">See nail art</a></div><button class="motion"></button></section><section class="menu" id="services"><span class="caption">Pick your moment of care</span><div class="top"><h2>Our services</h2><div class="filters" aria-label="Filter services"></div></div><div id="rows"></div><details id="finishes"><summary>Gel or classic polish?</summary><p>Choose gel for a glossy finish cured under a lamp. Choose classic polish for an air-dried finish that makes at-home color changes easier.</p></details></section>
+<section id="inspo">
+ <span class="caption">Nail art inspiration</span>
+ <div class="top"><h2>Find your next look</h2><button id="surprise" class="outline">Surprise me ✧</button></div>
+ <p>Open a photo for a closer look, or tap the heart to save it on this device.</p>
+ <div class="filters" id="categories" aria-label="Filter nail art"></div>
+ <div id="gallery"></div>
+ <div id="credit">Inspiration photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>. Polish Lab previews are illustrative.</div>
+ <div role="status" id="saveStatus"></div>
+</section>
+<dialog id="lookDialog" aria-labelledby="lookName">
+ <div class="expanded">
+ <img id="largePhoto" alt="">
+ <div class="description">
+ <button id="closeLook" aria-label="Close photo">×</button>
+ <h3 id="lookName"></h3><p id="lookNote"></p>
+ <button id="tryLook" class="pill">Try in Polish Lab</button>
+ <button id="saveLook" class="outline">Save look</button>
+ <p><button id="previous" class="outline">Previous</button><button id="next" class="outline">Next</button></p>
+ <a id="sourcePhoto" target="_blank" rel="noopener">View original on Pexels</a>
+ </div></div>
+</dialog><section class="lab" id="polish"><div class="controls"><span class="caption">Interactive color studio</span><h2>The polish lab</h2><p>Try a color, switch the shine, and tilt the samples. These shades are inspiration for your visit. Actual colors may vary.</p><fieldset><legend>Choose a shade</legend><div class="shades"></div></fieldset><fieldset><legend>Preview a finish</legend><div class="finish"><button aria-pressed="true">Gel</button><button aria-pressed="false">Classic polish</button></div></fieldset><fieldset><legend>Choose nail art</legend><div id="pattern"></div></fieldset><label for="tilt">Tilt the samples</label><input id="tilt" type="range" min="-35" max="35" value="-18"></div><div class="display"><div aria-hidden="true" class="tips"><i class="tip"></i><i class="tip"></i><i class="tip"></i><i class="tip"></i><i class="tip"></i></div><output aria-live="polite"></output></div></section><section id="visit"><div><span class="caption">Your first visit</span><h2>Come as you are.</h2><p>It’s fine to arrive with questions. A favorite color, a place you’d like us to focus on, or a simple wish for some quiet is enough to get started.</p></div>
 <div><details open><summary>What should I bring?</summary><p>A photo of a nail shape or shade you love can help us match your style. For a classic pedicure, pack sandals or flip-flops.</p></details>
 <details><summary>Can I ask for a quiet session?</summary><p>Absolutely. Just say, “I’d love a quiet appointment today.” You can still speak up whenever you want to change the pressure, position, or nail shape.</p></details>
 <details><summary>Should I remove old polish?</summary><p>Let us know ahead of time if you have gel, dip powder, or extensions. Each finish needs a different removal process, and we can discuss the time needed before your visit.</p></details>
@@ -83,12 +144,12 @@ function draw(){
 }
 function frame(){t+=.015;draw();if(playing)id=requestAnimationFrame(frame)}function resize(){w=hero.clientWidth;h=hero.clientHeight;const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()}function label(){btn.textContent=playing?'Ⅱ  Pause motion':'▷  Play motion'}btn.onclick=()=>{playing=!playing;cancelAnimationFrame(id);label();if(playing)frame()};hero.onpointermove=e=>{if(playing){const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/w-.5;my=(e.clientY-b.top)/h-.5}};addEventListener('resize',resize);resize();label();if(playing)frame()
 const lab=document.querySelector('.lab');
-const palette={'Sea Glass':'#137d72','Solar Flare':'#da624d','Deep Space':'#42324e','Lunar Sage':'#809a87','Blue Hour':'#6d83ba','Pearl Dust':'#d9bba7'};
+const palette={'Blush':'#e8a1ab','Sea Glass':'#137d72','Solar Flare':'#da624d','Deep Space':'#42324e','Lunar Sage':'#809a87','Blue Hour':'#6d83ba','Pearl Dust':'#d9bba7'};
 let shade='Sea Glass',finish='Gel';
 function updatePreview(){
   lab.style.setProperty('--shade',palette[shade]);
   lab.style.setProperty('--shine',finish==='Gel'?'.9':'.29');
-  lab.querySelector('output').textContent=shade+' / '+finish;
+  lab.querySelector('output').textContent=shade+' / '+finish+' / '+(lab.dataset.art||'Solid');
   for(const b of lab.querySelectorAll('.shades button')) b.setAttribute('aria-pressed',b.title===shade);
   for(const b of lab.querySelectorAll('.finish button')) b.setAttribute('aria-pressed',b.textContent===finish);
 }
@@ -100,4 +161,111 @@ for(const [name,color] of Object.entries(palette)){
 }
 for(const b of lab.querySelectorAll('.finish button')) b.onclick=()=>{finish=b.textContent;updatePreview()};
 lab.querySelector('input').oninput=e=>lab.style.setProperty('--angle',e.target.value+'deg');
-updatePreview();</script></body></html>
+updatePreview();
+const looks=[
+ {id:704815,title:'Garden Muse',category:'Botanical',color:'Sea Glass',art:'Floral',alt:'Green manicure with a leaf accent',note:'Pair a glossy green base with one fine botanical accent on each hand. Try the green palette with floral accents in the lab.'},
+ {id:13038494,title:'Soft French',category:'Minimal',color:'Pearl Dust',art:'French',alt:'Classic French tips on a natural base',note:'Ask for a sheer nude base and a narrow ivory line that follows the curve of each tip.'},
+ {id:939835,title:'Rose Quartz',category:'Sparkle',color:'Blush',art:'Shimmer',alt:'Pink manicure with glitter accents',note:'Start with a soft pink base. Concentrate fine sparkle at the tips for a delicate fade.'},
+ {id:34835291,title:'Petal Pop',category:'Botanical',color:'Blush',art:'Floral',alt:'Pink and blue floral nail art',note:'Choose a pastel base and small contrasting blossoms. Leave a few nails plain so the petals stand out.'},
+ {id:13277178,title:'Confetti',category:'Playful',color:'Lunar Sage',art:'Speckle',alt:'Speckled nail art framed by green leaves',note:'Scatter tiny dots in contrasting colors over a pale base. Try a sage variation in the lab.'},
+ {id:35491156,title:'Champagne Bloom',category:'Sparkle',color:'Pearl Dust',art:'Shimmer',alt:'Nude glitter manicure with floral detailing',note:'Combine a neutral base with champagne sparkle. Add a tiny flower on one accent nail for a special occasion.'}
+];
+const byId=id=>document.getElementById(id);
+const gallery=byId('gallery'), modal=byId('lookDialog');
+const photoUrl=(look,width)=>'https://images.pexels.com/photos/'+look.id+'/pexels-photo-'+look.id+'.jpeg?auto=compress&cs=tinysrgb&w='+width;
+let saved=new Set();
+try { saved=new Set(JSON.parse(localStorage.getItem('orbit-favorites')||'[]')); } catch {}
+let category='All',current,visibleLooks=[];
+function toggleSaved(look){
+ if(saved.has(look.id))saved.delete(look.id);else saved.add(look.id);
+ const status=byId('saveStatus');
+ status.textContent=saved.has(look.id)?look.title+' saved.':look.title+' removed from saved looks.';
+ try{localStorage.setItem('orbit-favorites',JSON.stringify([...saved]))}
+ catch{status.textContent+=' Favorites are available for this session only.'}
+ renderLooks();
+ if(modal.open)updateSaveLabel();
+}
+function updateSaveLabel(){
+ byId('saveLook').textContent=saved.has(current.id)?'Remove from saved':'Save look';
+}
+function openLook(look){
+ current=look;
+ byId('largePhoto').src=photoUrl(look,1000);
+ byId('largePhoto').alt=look.alt;
+ byId('lookName').textContent=look.title;
+ byId('lookNote').textContent=look.note;
+ byId('sourcePhoto').href='https://www.pexels.com/photo/'+look.id+'/';
+ updateSaveLabel();
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+function cycle(step){
+ const list=visibleLooks.includes(current)?visibleLooks:looks;
+ openLook(list[(list.indexOf(current)+step+list.length)%list.length]);
+}
+byId('previous').onclick=()=>cycle(-1);
+byId('next').onclick=()=>cycle(1);
+modal.onkeydown=e=>{
+ if(e.key==='ArrowRight')cycle(1);
+ if(e.key==='ArrowLeft')cycle(-1);
+};
+byId('closeLook').onclick=()=>modal.close();
+byId('saveLook').onclick=()=>toggleSaved(current);
+byId('surprise').onclick=()=>{
+ const pool=looks.filter(look=>look!==current);
+ openLook(pool[Math.floor(Math.random()*pool.length)]);
+};
+for(const name of ['All','Botanical','Minimal','Sparkle','Playful','Saved']){
+ const button=document.createElement('button');
+ button.dataset.name=name;
+ button.onclick=()=>{category=name;renderLooks()};
+ byId('categories').append(button);
+}
+function renderLooks(){
+ for(const b of byId('categories').children){
+  b.textContent=b.dataset.name==='Saved'?'Saved ('+saved.size+')':b.dataset.name;
+  b.setAttribute('aria-pressed',b.dataset.name===category);
+ }
+ visibleLooks=looks.filter(l=>category==='All'||l.category===category||(category==='Saved'&&saved.has(l.id)));
+ gallery.replaceChildren();
+ if(!visibleLooks.length)gallery.textContent='Select All and tap a heart to start your collection.';
+ for(const look of visibleLooks){
+  const item=document.createElement('article');
+  item.innerHTML='<button class="look"><span class="photo"><img loading="lazy"></span><strong></strong><small></small></button><button class="heart"></button>';
+  const img=item.querySelector('img');
+  img.src=photoUrl(look,720);img.alt=look.alt;
+  item.querySelector('strong').textContent=look.title;
+  item.querySelector('small').textContent=look.category+' · '+look.color;
+  item.querySelector('.look').onclick=()=>openLook(look);
+  const heart=item.querySelector('.heart');
+  heart.textContent=saved.has(look.id)?'♥':'♡';
+  heart.setAttribute('aria-label','Save '+look.title);
+  heart.setAttribute('aria-pressed',saved.has(look.id));
+  heart.onclick=()=>{
+   toggleSaved(look);
+   const replacement=Array.from(gallery.querySelectorAll('.heart')).find(b=>b.getAttribute('aria-label')===heart.getAttribute('aria-label'));
+   (replacement||byId('categories').lastElementChild).focus({preventScroll:true});
+  };
+  gallery.append(item);
+ }
+}
+function setArt(style){
+ lab.dataset.art=style;
+ for(const button of byId('pattern').children)button.setAttribute('aria-pressed',button.textContent===style);
+ updatePreview();
+}
+for(const style of ['Solid','French','Shimmer','Floral','Speckle']){
+ const button=document.createElement('button');
+ button.textContent=style;
+ button.onclick=()=>setArt(style);
+ byId('pattern').append(button);
+}
+byId('tryLook').onclick=()=>{
+ shade=current.color;
+ setArt(current.art);
+ modal.close();
+ lab.scrollIntoView();
+};
+setArt('Solid');
+renderLooks();
+</script></body></html>
