@@ -60,7 +60,55 @@ dialog::backdrop{background:#022d29bb;backdrop-filter:blur(7px)}
 @media(max-width:850px){#gallery{grid-template-columns:repeat(2,1fr);gap:22px 12px}nav{gap:14px}}
 @media(max-width:700px){nav a[href="#polish"]{display:none}nav a[href="#inspo"]{display:block}#inspo{padding:38px 5%}.expanded{display:block}.expanded img{height:39dvh}.description{padding:20px}.description h3{font-size:31px}.heart{top:6px;right:6px;width:38px;height:38px}.photo{aspect-ratio:.8}.look small{font-size:13px}.look strong{font-size:21px}.description p{margin:10px 0}}
 @media(prefers-reduced-motion:reduce){.photo img{transition:none}}
-</style></head><body id="top"><header><a class="brand" href="#top"><i class="mark"></i>Orbit Ritual</a><nav><a href="#services">Our services</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">First visit</a></nav></header><main><section class="hero"><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">Massage & nail studio</span><h1>A little time<br><em>for you.</em></h1><p>Unwind with a massage, refresh your nails, or make time for both. Take a look around and find what feels good today.</p><a class="pill" href="#services">Explore services</a><a class="outline" href="#inspo">See nail art</a></div><button class="motion"></button></section><section class="menu" id="services"><span class="caption">Pick your moment of care</span><div class="top"><h2>Our services</h2><div class="filters" aria-label="Filter services"></div></div><div id="rows"></div><details id="finishes"><summary>Gel or classic polish?</summary><p>Choose gel for a glossy finish cured under a lamp. Choose classic polish for an air-dried finish that makes at-home color changes easier.</p></details></section>
+
+body,header,.hero,.menu{background:#faf9f2;color:#163f36}
+body{font-family:'Segoe UI',Arial,sans-serif}
+header{border-bottom:1px solid #20433922;padding-block:24px}
+.brand{font:normal 29px Georgia,serif;letter-spacing:-1.3px}
+.mark{background:repeating-conic-gradient(currentColor 0 6deg,transparent 6deg 22.5deg);height:26px;width:26px}
+nav{gap:32px}
+header .outline,.intro .outline{border-color:#90a59b}
+.hero{min-height:0;padding:4% 6% 5%;display:grid;grid-template-columns:1fr 1fr;gap:4%;background:#faf9f2}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.pexels.com/photos/6944875/pexels-photo-6944875.jpeg?auto=compress&cs=tinysrgb&w=1400') left center/cover;opacity:.16;mix-blend-mode:multiply}
+.hero figure{position:relative;margin:0;aspect-ratio:1.02;overflow:hidden;border-radius:50% 50% 3px 3px;background:#cdd9ce}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;animation:breathe 22s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.075)}}
+.hero canvas{opacity:.32;mix-blend-mode:multiply}
+.motion{bottom:14px;right:16px;background:#173b32ce;color:white;font:14px 'Segoe UI',sans-serif}
+.intro p{font-size:17px;color:#3e5a50;max-width:380px;margin:24px 0 32px}
+.kicker,.caption,.menu .caption,#inspo .caption,#visit .caption{color:#4c705f;font:600 12px 'Segoe UI',sans-serif;letter-spacing:.19em}
+.kicker:before{display:none}h1{font-size:clamp(64px,7.5vw,112px);letter-spacing:-.06em;line-height:1.01;margin:22px 0}
+em{color:#467860}h2{font-size:clamp(44px,4.6vw,66px)}
+.pill{background:#164f41;color:white;font-weight:500}
+.intro a+a{border:0;border-radius:0;padding:4px 0;margin-left:24px;border-bottom:1px solid}
+.pill:hover,header .outline:hover,.intro .outline:hover{background:#d8e7d9;color:#143c31}
+.menu,#inspo,#visit{padding-block:clamp(54px,6vw,92px)}
+.menu{background:#fffef9}
+.menu .top{margin:12px 0 36px}
+.menuGrid{display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:start}
+.menuGrid img{width:100%;aspect-ratio:1/1.13;object-fit:cover;border-radius:3px}
+.menuGrid details{padding:21px 0}
+.menuGrid summary{font-size:clamp(23px,2vw,31px)}
+.menuGrid p{color:#40584e}
+.menuGrid a{color:#1e6252;text-underline-offset:4px}
+#inspo{background:#eaf0e6}#inspo .top{margin-top:12px}
+.photo{border-radius:3px}.filters button,.filters [aria-pressed=true]{font-size:14px}
+.lab{background:#163f36}.lab .caption,footer .brand{color:#d2e5d4}
+.shades button{border-color:#163f36}.display{background:radial-gradient(ellipse at 45% 40%,#fff7e699,transparent 67%),var(--shade)}
+#visit{background:#faf9f2}
+footer{background:#163f36;color:#fcf9ed}
+@media(max-width:900px){nav{gap:16px}.intro a{font-size:14px}.intro a+a{margin-left:12px}.menuGrid{grid-template-columns:30% 1fr}.menuGrid img{aspect-ratio:.68}}
+@media(max-width:700px){
+header{padding:17px 5%}.brand{font-size:23px}nav{gap:12px}.mark{width:21px;height:21px;margin-right:6px}
+.hero{display:flex;flex-direction:column;padding:42px 6% 32px;gap:32px}
+.intro{width:100%}h1{font-size:clamp(59px,15vw,80px);margin:15px 0}
+.intro p{margin:18px 0 22px;font-size:16px}
+.hero figure{width:100%;aspect-ratio:1.3;border-radius:48% 48% 3px 3px}
+.menuGrid{display:block}.menuGrid img{display:none}.menu .top{margin-bottom:20px}
+.menuGrid details{padding:17px 0}.filters button{padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}}
+</style></head><body id="top"><header><a class="brand" href="#top"><i class="mark"></i>Orbit Ritual</a><nav><a href="#services">Our services</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">First visit</a></nav></header><main><section class="hero"><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">Massage & nail studio</span><h1>A moment<br><em>to unwind.</em></h1><p>Ease into a quiet massage or settle in for a manicure and pedicure. Choose your pressure, your polish, and how much you’d like to chat.</p><a class="pill" href="#services">Explore services</a><a class="outline" href="#inspo">See nail art</a></div><figure><img src="https://images.pexels.com/photos/6127261/pexels-photo-6127261.jpeg?auto=compress&cs=tinysrgb&w=1450" alt="An open-air massage pavilion surrounded by tropical greenery"><button class="motion"></button></figure></section><section class="menu" id="services"><span class="caption">Massage & nail care</span><div class="top"><h2>Our services</h2><div class="filters" aria-label="Filter services"></div></div><div class="menuGrid"><img loading="lazy" src="https://images.pexels.com/photos/28843839/pexels-photo-28843839.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fresh coconut in a tropical spa setting"><div><div id="rows"></div><details id="finishes"><summary>Gel or classic polish?</summary><p>Choose gel for a glossy finish cured under a lamp. Choose classic polish for an air-dried finish that makes at-home color changes easier.</p></details></div></div></section>
 <section id="inspo">
  <span class="caption">Nail art inspiration</span>
  <div class="top"><h2>Find your next look</h2><button id="surprise" class="outline">Surprise me ✧</button></div>
@@ -85,21 +133,43 @@ dialog::backdrop{background:#022d29bb;backdrop-filter:blur(7px)}
 <div><details open><summary>What should I bring?</summary><p>A photo of a nail shape or shade you love can help us match your style. For a classic pedicure, pack sandals or flip-flops.</p></details>
 <details><summary>Can I ask for a quiet session?</summary><p>Absolutely. Just say, “I’d love a quiet appointment today.” You can still speak up whenever you want to change the pressure, position, or nail shape.</p></details>
 <details><summary>Should I remove old polish?</summary><p>Let us know ahead of time if you have gel, dip powder, or extensions. Each finish needs a different removal process, and we can discuss the time needed before your visit.</p></details>
+<details><summary>How do I describe the massage I want?</summary><p>Start with a specific area and a pressure you like. For example, “I’d like gentle pressure on my shoulders and more time on my upper back.” You can change your mind during the session.</p></details>
+<details><summary>Which nail shape should I choose?</summary><p>Round follows the fingertip and works well on shorter nails. Squoval gives you a straight edge with softened corners. If you have more length, almond tapers toward a rounded point.</p></details>
 <details><summary>What if I’m unsure about a color?</summary><p>Use the polish lab to narrow down your favorites, then compare the available swatches against your skin in natural light.</p><a href="#polish">Try a few shades</a></details></div></section></main><footer><span class="brand"><i class="mark"></i>Orbit Ritual</span><a href="#top">Back to top</a></footer><script>
 const services=[['Massage','Massage','Start by sharing where you’d like extra attention, from tired shoulders to your lower back. Choose a lighter touch or firmer pressure, and let your therapist know if you’d like an adjustment or a pause at any point.'],['Classic manicure','Manicure','Choose your length and shape, then settle in for gentle cuticle care and a coat of your favorite color. Classic polish air-dries, so give your hands a little time before reaching into your bag.'],['Gel manicure','Manicure','After shaping and cuticle care, thin layers of gel color are cured under a lamp. A glossy top coat completes the look. If you’re wearing gel already, mention it ahead of time so removal can be planned.'],['Classic pedicure','Pedicure','Refresh your feet with toenail trimming, shaping, cuticle care, and classic color. Bring open-toed shoes so the polish can finish drying without smudging.'],['Gel pedicure','Pedicure','Choose your shade while your toenails are shaped and cuticles tidied. Each layer cures under a lamp, so you can put your shoes back on as soon as the final coat is cured.']];const rows=document.querySelector('#rows');for(const [name,cat,desc] of services){const d=document.createElement('details');d.dataset.cat=cat;d.innerHTML='<summary>'+name+'</summary><p>'+desc+'</p>';rows.append(d)}for(const cat of ['All','Massage','Manicure','Pedicure']){const b=document.createElement('button');b.textContent=cat;b.setAttribute('aria-pressed',cat==='All');b.onclick=()=>{for(const el of rows.children)el.hidden=cat!=='All'&&el.dataset.cat!==cat;for(const el of b.parentNode.children)el.setAttribute('aria-pressed',el===b)};document.querySelector('.filters').append(b)}
+
+const extraCare=[
+ ['Before your massage','Let your therapist know which areas to skip and whether you prefer quiet or occasional check-ins.'],
+ ['Choosing a shape','Round or softly squared edges work well for short nails. Bring a reference photo if you have a particular length or shape in mind.'],
+ ['Planning your design','Pick a base shade first. Then choose a full set, a French tip, or a single accent nail. Save a favorite from the gallery to show your technician.'],
+ ['After your pedicure','Leave time for your color to dry before putting on socks. Keep the bottle name or a photo of the shade if you want to match it next time.'],
+ ['Matching hands and feet','For a coordinated look, try one shade on both, or pair a neutral manicure with a deeper color on your toes.']
+];
+Array.from(rows.children).forEach((detail,index)=>{
+ const [title,note]=extraCare[index];
+ const paragraph=document.createElement('p');
+ const strong=document.createElement('strong');
+ strong.textContent=title;
+ paragraph.append(strong,document.createElement('br'),note);
+ const link=document.createElement('a');
+ link.href=index===0?'#visit':'#polish';
+ link.textContent=index===0?'First visit guide':'Preview nail colors';
+ detail.append(paragraph,link);
+});
+rows.firstElementChild.open=true;
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),hero=canvas.parentNode,btn=document.querySelector('.motion');let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,mx=0,my=0,id,w,h;const stars=Array.from({length:180},()=>[Math.random()*7,Math.random(),Math.random()]);
 function draw(){
   ctx.clearRect(0,0,w,h);
   const small=w<=700;
-  const cx=w*(small?.5:.743),cy=h*(small?.754:.49);
-  const radius=Math.min(w*(small?.395:.195),h*(small?.186:.402));
+  const cx=w*(small?.72:.801),cy=h*(small?.78:.52);
+  const radius=Math.min(w*(small?.36:.24),h*(small?.186:.402));
   ctx.save();
   ctx.translate(cx,cy);
   for(const [a,d,l] of stars){
     const r=((d+t*.034)%1)*w;
     const x=r*Math.cos(a),y=r*Math.sin(a)*.84;
     const alpha=Math.min(1,r/radius)*(.2+l*.53);
-    ctx.strokeStyle='rgba(242,255,222,'+alpha+')';
+    ctx.strokeStyle='rgba(78,124,94,'+alpha+')';
     ctx.beginPath();
     ctx.moveTo(x,y);
     ctx.lineTo(x*(1.003+l*.021),y*(1.003+l*.021));
@@ -107,7 +177,7 @@ function draw(){
   }
   ctx.rotate(t*.04+mx*.5);
   ctx.scale(1+mx*.08,1+my*.16);
-  for(let layer=0;layer<4;layer++){
+  for(let layer=0;layer<2;layer++){
     const length=radius*(1-layer*.19+.024*Math.sin(t*1.4+layer));
     const count=12-layer*2;
     ctx.save();
@@ -142,7 +212,7 @@ function draw(){
   ctx.fillRect(-radius,-radius,radius*2,radius*2);
   ctx.restore();
 }
-function frame(){t+=.015;draw();if(playing)id=requestAnimationFrame(frame)}function resize(){w=hero.clientWidth;h=hero.clientHeight;const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()}function label(){btn.textContent=playing?'Ⅱ  Pause motion':'▷  Play motion'}btn.onclick=()=>{playing=!playing;cancelAnimationFrame(id);label();if(playing)frame()};hero.onpointermove=e=>{if(playing){const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/w-.5;my=(e.clientY-b.top)/h-.5}};addEventListener('resize',resize);resize();label();if(playing)frame()
+function frame(){t+=.015;draw();if(playing)id=requestAnimationFrame(frame)}function resize(){w=hero.clientWidth;h=hero.clientHeight;const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()}function label(){hero.querySelector('img').style.animationPlayState=playing?'running':'paused';btn.textContent=playing?'Ⅱ  Pause motion':'▷  Play motion'}btn.onclick=()=>{playing=!playing;cancelAnimationFrame(id);label();if(playing)frame()};hero.onpointermove=e=>{if(playing){const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/w-.5;my=(e.clientY-b.top)/h-.5}};addEventListener('resize',resize);resize();label();if(playing)frame()
 const lab=document.querySelector('.lab');
 const palette={'Blush':'#e8a1ab','Sea Glass':'#137d72','Solar Flare':'#da624d','Deep Space':'#42324e','Lunar Sage':'#809a87','Blue Hour':'#6d83ba','Pearl Dust':'#d9bba7'};
 let shade='Sea Glass',finish='Gel';
