@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#354c35"><title>Orbit Ritual | In-Home Massage, Manicures &amp; Pedicures</title>
-<meta name="description" content="Enjoy a massage, manicure or pedicure in the comfort of your home. Explore massage styles, preview nail colors and plan your visit with Orbit Ritual.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#354c35"><title>Kryz Lein | In-Home Massage, Manicures &amp; Pedicures</title>
+<meta name="description" content="Enjoy a massage, manicure or pedicure in the comfort of your home. Explore massage styles, preview nail colors and plan your visit with Kryz Lein.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Lora:ital,wght@0,500;1,500&amp;display=swap"><style>
@@ -514,7 +514,76 @@ body.motionOff *,body.motionOff *:before,body.motionOff *:after{animation:none!i
  header nav a:not(.outline):after{bottom:6px}
 }
 @media(max-width:360px){.kicker{letter-spacing:.065em}#polish output strong{font-size:19px}}
-</style></head><body id="top"><header><a class="brand" href="#top">Orbit Ritual</a><nav><a href="#massage">Massage</a><a href="#services">Nail care</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">Plan a visit</a></nav></header><main><section class="hero"><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">In-home massage &amp; nail care</span><h1>Unwind<br><em>at home.</em></h1><p>We bring massage, manicures and pedicures to your door. When your treatment ends, you’re already home.</p><a class="pill" href="#visit">Plan a visit</a><a class="outline" href="#massage">Explore treatments</a></div><button class="motion"></button></section>
+
+:root{--space:clamp(64px,7.7vw,118px);--pine:#304c3c;--mist:#eef3ea}
+#reading{position:fixed;z-index:40;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#648866,#b39a65);transform-origin:left;transform:scaleX(0);pointer-events:none}
+header{padding-block:13px}
+header .brand{display:flex;align-items:center;gap:12px;text-align:left}
+.brand img{width:74px;height:74px;border-radius:50%;box-shadow:0 0 0 1px #59755826}
+.brand small{display:block;font:500 11px/1.55 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hero{background:linear-gradient(115deg,#faf6ee,#eef2e9 64%,#d3e3d6);min-height:clamp(530px,48vw,720px)}
+.hero .intro{z-index:2}
+.hero .intro p{max-width:360px}
+.orbit{position:absolute;width:48%;aspect-ratio:1;right:0;top:10%;border-radius:50%;border:1px solid #5e7f603b;z-index:-1;pointer-events:none}
+.orbit:before,.orbit:after{content:'';position:absolute;inset:6%;border:1px solid #658b5e38;border-radius:50%}
+.orbit:after{inset:14%;border-style:dashed}
+.orbit i{position:absolute;top:13.5%;left:14.8%;width:11px;height:11px;border-radius:50%;background:#b5915b;box-shadow:0 0 0 6px #fff8}
+.hero canvas{z-index:0;pointer-events:none}
+.hero .motion{z-index:3}
+#massage,#services,#visit{padding-block:var(--space)}
+#services{background:#f3ede3}
+#inspo{padding-block:clamp(38px,5vw,72px)}
+#collection{padding:0;border:none}
+#collection summary{font-size:clamp(25px,3vw,40px)}
+#collection summary:after{margin-left:8px}
+.rituals{margin-top:46px}
+.rituals img{border-radius:42% 42% 5px 5px}
+.rituals details img{border-radius:6px}
+#massage .benefit{border-left:2px solid #96ac87;padding-left:16px;color:#344b39;margin:18px 0}
+#massage .benefit strong{display:block;font:600 13px var(--sans);letter-spacing:.06em;margin-bottom:5px}
+#massage .rituals details,#services .menuGrid details{padding-block:24px}
+#polish .controls{padding-block:var(--space)}
+.addVisit,.useDesign,.photoAction{color:#fff;background:var(--pine);border:none;border-radius:40px;font:500 15px var(--sans);padding:13px 21px;min-height:46px;cursor:pointer}
+.addVisit{display:block;margin-top:18px}
+.useDesign{margin-top:22px}
+#photoGroup{background:#faf8f3;border:1px solid #cfc8bb;border-radius:14px;padding:18px;margin-block:18px}
+#photoGroup input[type=file]{width:100%;border:0;padding:0;background:none;font-size:14px}
+#photoGroup input::file-selector-button{padding:12px 14px;border-radius:22px;border:1px solid #758973;color:#304c3c;background:#edf4ea;margin-right:8px;cursor:pointer}
+#photoGroup p,#photoHelp,#cardStatus,#designText{font-size:14px;margin:8px 0;line-height:1.6}
+#referencePreview,#cardPreview{max-height:300px;width:100%;object-fit:contain;background:#e5e1d6;border-radius:8px}
+#photoTools{width:100%;min-width:0}
+#photoTools a{color:#304c3c;display:inline-block;margin:10px 10px 10px 0}
+#draft [hidden],#photoGroup [hidden],#preferences [hidden]{display:none!important}
+#designBox{padding:14px;background:#f9f8ef;border-radius:10px;margin-bottom:16px}
+#photoGroup .edit,#designBox .edit{margin:0;padding:10px 0}
+#visit .quick{margin-bottom:25px}
+#visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%}
+#visit details{padding-block:22px}
+#visit .owner{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.owner img{width:clamp(95px,12vw,166px);height:auto;border-radius:50%}
+.owner strong{font:500 26px var(--serif);color:var(--pine)}
+.owner small{display:block;font-size:14px}
+#visit input,#visit textarea,#visit select{box-sizing:border-box}
+@media(hover:hover){.addVisit:hover,.useDesign:hover,.photoAction:hover{background:#47674e;box-shadow:0 5px 15px #304c3c24}}
+@media(min-width:761px){.rituals figure{top:42px}#visit .visitGuide{position:sticky;top:28px}}
+@media(max-width:930px){header .brand small{display:none}header .brand img{width:58px;height:58px}}
+@media(max-width:760px){
+ #visit{display:block}#visit .visitGuide{margin-top:42px}
+ .rituals{margin-top:24px}
+ #massage .rituals details,#services .menuGrid details{padding-block:17px}
+ #polish .controls{padding-block:32px 52px}
+ .hero .intro p{max-width:92%}
+}
+@media(max-width:700px){
+ header .brand{justify-content:center}header .brand small{display:block;font-size:11px;letter-spacing:.065em;line-height:1.6;padding-bottom:2px}
+ .hero{min-height:0;padding:42px 6% 240px}
+ .orbit{top:auto;bottom:-120px;right:0;width:95%;max-width:380px}
+ .hero .intro p{max-width:380px}
+ .owner img{width:110px}
+ #visit .planner{margin-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.orbit i{display:none}}
+</style></head><body id="top"><div id="reading" aria-hidden="true"></div><header><a class="brand" href="#top"><img src="kryz-lein.png" width="74" height="74" alt=""><span>Kryz Lein<small>Beauty &amp; Wellness Studio</small></span></a><nav><a href="#massage">Massage</a><a href="#services">Nail care</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">Plan a visit</a></nav></header><main><section class="hero"><div class="orbit" aria-hidden="true"><i></i></div><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">In-home massage &amp; nail care</span><h1>Unwind<br><em>at home.</em></h1><p>We bring massage, manicures and pedicures to your door. When your treatment ends, you’re already home.</p><a class="pill" href="#visit">Plan a visit</a><a class="outline" href="#massage">Explore treatments</a></div><button class="motion"></button></section>
 <section id="massage">
  <span class="caption">The massage guide</span>
  <h2>Find your rhythm</h2>
@@ -553,8 +622,8 @@ body.motionOff *,body.motionOff *:before,body.motionOff *:after{animation:none!i
 <div class="shades"></div></fieldset>
 <fieldset><legend>Shape</legend><div id="shapes"></div></fieldset>
 <fieldset><legend>Length</legend><div id="lengths"></div></fieldset>
-<fieldset><legend>Finish</legend><div id="surface"></div></fieldset><p class="note">Colors are a guide. Check your favorite against a polish swatch in natural light.</p></div><div class="display"><div class="sampleStage"><div aria-hidden="true" class="tips"><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas></div><output aria-live="polite"></output><div class="tiltBar"><label for="tilt">Tilt</label><input id="tilt" type="range" min="-22" max="22" value="-9"><button id="resetTilt">Center</button></div></div></div></section><section id="visit"><div><span class="caption">Your home visit</span><h2>Make time for yourself.</h2><p>Choose your treatments, neighborhood and preferred time. We’ll confirm availability and the total cost, including any travel fee, in Messenger.</p>
-<p class="quick">Have a question first? <a class="contact" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Message Joiee on Messenger</a></p>
+<fieldset><legend>Finish</legend><div id="surface"></div></fieldset><button class="useDesign" id="useDesign">Include this look in my inquiry</button><p class="note">Colors are a guide. Check your favorite against a polish swatch in natural light.</p></div><div class="display"><div class="sampleStage"><div aria-hidden="true" class="tips"><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas><canvas class="sampleNail" width="300" height="540"></canvas></div><output aria-live="polite"></output><div class="tiltBar"><label for="tilt">Tilt</label><input id="tilt" type="range" min="-22" max="22" value="-9"><button id="resetTilt">Center</button></div></div></div></section><section id="visit"><div><span class="caption">Your home visit</span><h2>Make time for yourself.</h2><p>Choose your treatments, neighborhood and preferred time. We’ll confirm availability and the total cost, including any travel fee, in Messenger.</p>
+<p class="quick">Have a question first? <a class="contact" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Message us on Messenger</a></p>
 <form class="planner" id="planner">
  <div id="preferences">
  <fieldset><legend>What would you like?</legend>
@@ -562,28 +631,47 @@ body.motionOff *,body.motionOff *:before,body.motionOff *:after{animation:none!i
  <label for="hands">Manicure</label><select id="hands"><option value="">Skip manicure</option></select>
  <label for="feet">Pedicure</label><select id="feet"><option value="">Skip pedicure</option></select>
  </fieldset>
- <label for="area">Neighborhood or postal code</label><input id="area" maxlength="80" placeholder="Your area">
+ <div id="designBox" hidden><strong>Your Polish Lab design</strong><p id="designText"></p><button type="button" class="edit" id="removeDesign">Remove design</button></div>
+<div id="photoGroup">
+ <label for="reference">Inspiration photo (optional)</label>
+ <p>Show us the shape, pattern or color you have in mind. Your photo stays on this device until you share it.</p>
+ <input id="reference" type="file" accept="image/*" aria-describedby="photoInfo">
+ <img id="referencePreview" hidden alt="Your selected inspiration">
+ <button type="button" class="edit" id="clearPhoto" hidden>Remove photo</button>
+ <p id="photoInfo" role="status">Choose a photo up to 15 MB. You can include it in a shareable inquiry card.</p>
+ <label for="notes">What would you like us to notice?</label>
+ <textarea id="notes" rows="2" maxlength="320" placeholder="I love the fine gold tips, but prefer a shorter shape."></textarea>
+</div>
+<label for="area">Neighborhood or postal code</label><input id="area" maxlength="80" placeholder="Your area">
  <label for="timing">Preferred day and time</label><input id="timing" maxlength="100" placeholder="Saturday afternoon">
  <button class="pill" type="submit">Review my inquiry</button>
  </div>
  <div id="draft" hidden>
  <label for="message">Your message</label>
  <textarea id="message" rows="7"></textarea>
- <button type="button" class="pill" id="copyInquiry">Copy inquiry</button>
+ <div id="photoTools" hidden>
+ <strong>Your inspiration card</strong>
+ <p id="photoHelp">Share this card to Joiee Dela Cruz in Messenger, or save it and attach it in the chat. Opening Messenger alone won’t attach your photo.</p>
+ <img id="cardPreview" alt="Your photo and inquiry combined for sharing">
+ <button type="button" class="photoAction" id="sharePhoto" hidden>Share photo &amp; inquiry</button>
+ <a id="savePhoto" download="Kryz-Lein-inquiry.jpg" hidden>Save card</a>
+ <p id="cardStatus" role="status"></p>
+</div>
+<button type="button" class="pill" id="copyInquiry">Copy inquiry</button>
 <span id="copyState" role="status"></span>
 <a class="sendChat" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Open Messenger</a><button type="button" class="edit" id="revise">Edit choices</button>
 <p class="fallback">If Messenger doesn’t open, visit <a href="https://www.facebook.com/share/1QsCq6qdX4/" target="_blank" rel="noopener noreferrer">Joiee’s Facebook profile</a> and choose Message.</p>
  </div>
  <span class="status" role="status" id="status">Your inquiry goes to Joiee Dela Cruz. You’ll review it before sending.</span>
 </form></div>
-<div><details open><summary>How should I prepare my space?</summary><p>For massage, choose a quiet spot with room to move around you. For nail care, a comfortable seat and good lighting are helpful. Ask about any setup needs when arranging your appointment.</p></details>
+<div class="visitGuide"><div class="owner"><img src="kryz-lein.png" alt="Kryz Lein Beauty and Wellness Studio logo" width="160" height="160" loading="lazy"><div><strong>Kryz Lein</strong><small>Owner · Beauty &amp; Wellness Studio</small></div></div><details open><summary>How should I prepare my space?</summary><p>For massage, choose a quiet spot with room to move around you. For nail care, a comfortable seat and good lighting are helpful. Ask about any setup needs when arranging your appointment.</p></details>
 <details><summary>Can you visit my neighborhood?</summary><p>Share your neighborhood or postal code first. Confirm the service area, total price and appointment time before sharing your full address or building entry instructions.</p></details>
 <details><summary>Can I combine massage and nail care?</summary><p>Include both in your request so we can check timing. If you’re choosing classic polish, plan it last so the color has time to dry.</p></details>
 <details><summary>Can I ask for a quiet session?</summary><p>A simple “I’d love a quiet appointment today” is enough. You’re always welcome to ask for a change in pressure, position or nail shape.</p></details>
 <details><summary>Should I remove old polish?</summary><p>Let us know ahead of time if you have gel, dip powder, or extensions. Each finish needs a different removal process, and we can discuss the time needed before your visit.</p></details>
 <details><summary>How do I describe the massage I want?</summary><p>Start with a specific area and a pressure you like. For example, “I’d like gentle pressure on my shoulders and more time on my upper back.” You can change your mind during the session.</p></details>
 <details><summary>Which nail shape should I choose?</summary><p>Round follows the fingertip and works well on shorter nails. Squoval gives you a straight edge with softened corners. If you have more length, almond tapers toward a rounded point.</p></details>
-<details><summary>What if I’m unsure about a color?</summary><p>Choose two favorites in the Polish Lab. At home, hold the swatches against your fingertips in daylight to see which undertone you prefer.</p><a href="#polish">Try a few shades</a></details></div></section></main><footer><span class="brand">Orbit Ritual</span><a class="footerCare" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Message us</a><a href="#top">Back to top</a></footer><script>
+<details><summary>What if I’m unsure about a color?</summary><p>Choose two favorites in the Polish Lab. At home, hold the swatches against your fingertips in daylight to see which undertone you prefer.</p><a href="#polish">Try a few shades</a></details></div></section></main><footer><span class="brand">Kryz Lein</span><a class="footerCare" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Message us</a><a href="#top">Back to top</a></footer><script>
 
 const massages=[
  ['Swedish massage','Light to medium pressure · Full body',3865608,'Massage oil poured into an open palm','The first touch','Long, gliding strokes alternate with gentle kneading. The pace stays even as the therapist moves from one area to the next.','Choose this for a first massage or when you want to settle into a slower pace.'],
@@ -592,6 +680,26 @@ const massages=[
  ['Aromatherapy massage','Light to medium pressure · Scented oil',7795794,'Amber bottle, eucalyptus and natural linen','A hint of fragrance','A scented massage oil adds a quiet layer of fragrance to slow, rhythmic strokes. Ask to sample the scent before you begin.','Prefer a fragrance-free visit? Ask about an unscented oil instead.'],
  ['Foot massage','Adjustable pressure · Feet and ankles',3865561,'Hands gently supporting a foot during massage','From heel to toe','The therapist alternates broad strokes along the sole with smaller circles around the heel and arch, finishing with gentle work around the ankle.','A thoughtful pairing with a pedicure. Plan the massage before the polish.']
 ];
+const benefits=[
+ 'The even pace gives you time to unwind, and gentle kneading may ease everyday muscle tension.',
+ 'Slow, focused work can offer temporary relief from tightness in a specific area, such as the shoulders or upper back.',
+ 'Warmth and steady strokes can feel soothing on tired muscles, especially if you prefer a gentler touch.',
+ 'A familiar scent can help you settle into the session. Choosing the fragrance lets you personalize the experience.',
+ 'Focused attention on the arches and heels can feel refreshing after a long day on your feet.'
+];
+function planTreatment(field,value){
+ element('revise').click();
+ element(field).value=value;
+ element('status').textContent=value+' selected. Add another service or review your inquiry.';
+ element('planner').scrollIntoView({block:'start'});
+}
+function visitButton(field,title){
+ const button=document.createElement('button');
+ button.className='addVisit';
+ button.textContent='Choose '+title;
+ button.onclick=()=>planTreatment(field,title);
+ return button;
+}
 const massageList=document.getElementById('massageList');
 const photoFrame=document.querySelector('.rituals figure');
 const photoCaption=photoFrame.querySelector('figcaption');
@@ -613,6 +721,10 @@ massages.forEach(([title,touch,id,alt,caption,description,choice],index)=>{
  const row=document.createElement('details');
  row.name='massage-style';
  row.innerHTML='<summary>'+title+'</summary><p class="touch">'+touch+'</p><p>'+description+'</p><p class="pair">'+choice+'</p>';
+  const benefit=document.createElement('p');
+ benefit.className='benefit';
+ benefit.innerHTML='<strong>Benefits</strong>'+benefits[index];
+ row.append(benefit,visitButton('bodyCare',title));
  massageList.append(row);
  row.ontoggle=()=>{
   if(!row.open)return;
@@ -634,6 +746,7 @@ for(const [name,category,description,tip,note] of services){
  const item=document.createElement('details');
  item.dataset.cat=category;
  item.innerHTML='<summary>'+name+'</summary><p>'+description+'</p><p><strong>'+tip+'</strong><br>'+note+'</p><a href="#polish">Try shades in the Polish Lab</a>';
+ item.append(visitButton(category==='Manicure'?'hands':'feet',name));
  rows.append(item);
 }
 for(const category of ['All','Manicure','Pedicure']){
@@ -1113,8 +1226,9 @@ for(const [name,category] of services){
 const feedback=element('status');
 planner.onsubmit=event=>{
  event.preventDefault();
+ if(sourceUrl&&!referenceFile){feedback.textContent='Please wait for the photo preview, then try again.';return;}
  const chosen=['bodyCare','hands','feet'].map(id=>element(id).value).filter(Boolean);
- if(!chosen.length){
+ if(!chosen.length&&!element('designText').textContent&&!referenceFile&&!element('notes').value.trim()){
   feedback.textContent='Choose at least one treatment to prepare your message.';
   element('bodyCare').focus();
   return;
@@ -1122,16 +1236,18 @@ planner.onsubmit=event=>{
  const area=element('area').value.trim();
  const timing=element('timing').value.trim();
  const treatments=Intl.ListFormat?new Intl.ListFormat('en').format(chosen):chosen.join(', ');
- element('message').value='Hello Orbit Ritual! I’d like to arrange a home visit for '+treatments+'.'+(area?' My area is '+area+'.':'')+(timing?' My preferred time is '+timing+'.':'')+' Could you confirm availability, the total price including travel, and what I should prepare? Thank you!';
+ element('message').value='Hello Kryz Lein! I’d like to arrange a home visit for '+(treatments||(referenceFile||element('designText').textContent?'nail care':'an at-home treatment'))+'.'+(element('designText').textContent?' My design is '+element('designText').textContent+'.':'')+(element('notes').value.trim()?' '+element('notes').value.trim():'')+(area?' My area is '+area+'.':'')+(timing?' My preferred time is '+timing+'.':'')+' Could you confirm availability, the total price including travel, and what I should prepare? Thank you!';
  element('preferences').hidden=true;
  element('draft').hidden=false;
+ buildCard();
  clearCopy();
- feedback.textContent='Copy your inquiry, open Messenger, then paste it into the chat with Joiee Dela Cruz and tap Send.';
+ feedback.textContent=referenceFile?'Share your card with Joiee Dela Cruz in Messenger, or save it and attach it in the chat.':'Copy your inquiry, open Messenger, then paste it into the chat with Joiee Dela Cruz and tap Send.';
  element('draft').scrollIntoView({block:'nearest'});
  element('copyInquiry').focus({preventScroll:true});
 };
 element('revise').onclick=()=>{
  element('draft').hidden=true;
+ resetCard();
  element('preferences').hidden=false;
  feedback.textContent='Update your preferences and prepare a new message.';
  element('bodyCare').focus();
@@ -1145,7 +1261,7 @@ function clearCopy(){
  copyButton.textContent='Copy inquiry';
  copyState.textContent='';
 }
-inquiry.addEventListener('input',clearCopy);
+inquiry.addEventListener('input',()=>{clearCopy();resetCard();if(referenceFile)cardTimer=setTimeout(buildCard,280)});
 copyButton.onclick=async()=>{
  const text=inquiry.value;
  if(!text.trim()){
@@ -1165,4 +1281,162 @@ copyButton.onclick=async()=>{
   copyState.textContent='Select the message and choose Copy on your device, then open Messenger.';
  }
 };
+const photoInput=element('reference');
+const picture=element('referencePreview');
+const photoInfo=element('photoInfo');
+let referenceFile,sourceUrl,cardUrl,cardFile,cardTimer,revision=0;
+function resetCard(){
+ revision++;
+ clearTimeout(cardTimer);
+ if(cardUrl)URL.revokeObjectURL(cardUrl);
+ cardFile=cardUrl=null;
+ element('cardPreview').removeAttribute('src');
+ for(const id of ['savePhoto','sharePhoto','photoTools'])element(id).hidden=true;
+ element('savePhoto').removeAttribute('href');
+}
+function clearPhoto(){
+ resetCard();
+ if(sourceUrl)URL.revokeObjectURL(sourceUrl);
+ sourceUrl=referenceFile=null;
+ photoInput.value='';
+ picture.removeAttribute('src');
+ picture.hidden=element('clearPhoto').hidden=true;
+ photoInfo.textContent='Choose a photo up to 15 MB.';
+}
+element('clearPhoto').onclick=clearPhoto;
+photoInput.onchange=()=>{
+ const file=photoInput.files[0];
+ if(!file)return;
+ clearPhoto();
+ if(file.size>15*1024*1024||!/^image\/(jpeg|png|webp|gif|heic|heif|avif)$/i.test(file.type)){
+  photoInfo.textContent='Choose a supported photo under 15 MB. A JPEG or PNG screenshot works well.';
+  return;
+ }
+ const url=URL.createObjectURL(file);
+ sourceUrl=url;
+ element('clearPhoto').hidden=false;
+ photoInfo.textContent='Preparing your photo…';
+ picture.onload=()=>{
+  if(url!==sourceUrl)return;
+  referenceFile=file;
+  picture.hidden=false;
+  photoInfo.textContent='Ready. Review your inquiry to see the shareable card.';
+ };
+ picture.onerror=()=>{
+  if(url!==sourceUrl)return;
+  clearPhoto();
+  photoInfo.textContent='This browser could not display the photo. Try a JPEG or PNG screenshot.';
+ };
+ picture.src=url;
+};
+element('useDesign').onclick=()=>{
+ element('revise').click();
+ const colors=lab.dataset.art==='Solid'?shade:shade+' with '+accent;
+ element('designText').textContent=[colors,lab.dataset.art,lengthChoice+' '+shape,finish].join(' · ');
+ element('designBox').hidden=false;
+ element('planner').scrollIntoView({block:'start'});
+};
+element('removeDesign').onclick=()=>{
+ element('designText').textContent='';
+ element('designBox').hidden=true;
+};
+function cardLines(ctx,text){
+ const lines=[];
+ for(const paragraph of text.split('\n')){
+  let line='';
+  for(const word of paragraph.split(/\s+/)){
+   if(ctx.measureText(line+' '+word).width>960&&line){lines.push(line);line=''}
+   for(const char of (line?' ':'')+word){
+    if(ctx.measureText(line+char).width>960){lines.push(line);line=''}
+    line+=char;
+   }
+  }
+  lines.push(line);
+ }
+ return lines;
+}
+function buildCard(){
+ resetCard();
+ if(!referenceFile||!inquiry.value.trim())return;
+ const request=revision;
+ const card=document.createElement('canvas');
+ const pen=card.getContext('2d');
+ const message=inquiry.value.trim();
+ const cardStatus=element('cardStatus');
+ cardStatus.textContent='Preparing your card…';
+ element('photoTools').hidden=false;
+ element('cardPreview').hidden=true;
+ const fallback=()=>{
+  cardStatus.textContent='Please attach your original photo in Messenger and paste your inquiry separately.';
+ };
+ if(!pen)return fallback();
+ pen.font='32px sans-serif';
+ const lines=cardLines(pen,message);
+ if(lines.length>48)return fallback();
+ const scale=Math.min(960/picture.naturalWidth,940/picture.naturalHeight);
+ const width=Math.round(picture.naturalWidth*scale),height=Math.round(picture.naturalHeight*scale);
+ card.width=1080;card.height=230+height+lines.length*47;
+ pen.fillStyle='#faf7ef';pen.fillRect(0,0,card.width,card.height);
+ pen.fillStyle='#304c3c';pen.font='52px Georgia,serif';
+ pen.fillText('Kryz Lein',60,82);
+ pen.font='25px sans-serif';pen.textAlign='right';
+ pen.fillText('HOME VISIT INQUIRY',1020,76);
+ pen.drawImage(picture,(1080-width)/2,130,width,height);
+ pen.textAlign='left';pen.fillStyle='#342f26';pen.font='32px sans-serif';
+ lines.forEach((line,i)=>pen.fillText(line,60,height+198+i*47));
+ card.toBlob(blob=>{
+  if(request!==revision)return;
+  if(!blob)return fallback();
+  cardUrl=URL.createObjectURL(blob);
+  element('cardPreview').src=cardUrl;
+  element('cardPreview').hidden=false;
+  element('savePhoto').href=cardUrl;
+  element('savePhoto').hidden=false;
+  cardStatus.textContent='Review the card before sharing. It includes the details above.';
+  try{
+   cardFile=new File([blob],'Kryz-Lein-inquiry.jpg',{type:'image/jpeg'});
+   element('sharePhoto').hidden=!(navigator.share&&navigator.canShare?.({files:[cardFile]}));
+  }catch{element('sharePhoto').hidden=true}
+ },'image/jpeg',.9);
+}
+element('sharePhoto').onclick=async()=>{
+ if(!cardFile)return;
+ try{
+  await navigator.share({files:[cardFile]});
+ }catch(error){
+  if(error.name!=='AbortError')element('cardStatus').textContent='Save the card and attach it in Messenger.';
+ }
+};
+const progress=element('reading');
+const orbit=document.querySelector('.orbit');
+let scrollFrame;
+function scrollEffects(){
+ scrollFrame=0;
+ const distance=document.documentElement.scrollHeight-innerHeight;
+ const ratio=Math.min(1,Math.max(0,scrollY/Math.max(1,distance)));
+ progress.style.transform='scaleX('+ratio+')';
+ if(inView&&playing){
+  const amount=Math.min(1,scrollY/Math.max(hero.offsetHeight,1));
+  orbit.style.transform='translateY('+(-amount*44)+'px) rotate('+(amount*74)+'deg)';
+  canvas.style.transform='translateY('+(amount*22)+'px)';
+ }
+}
+function requestScrollEffects(){
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(scrollEffects);
+}
+addEventListener('scroll',requestScrollEffects,{passive:true});
+addEventListener('resize',requestScrollEffects);
+scrollEffects();
+if('IntersectionObserver' in window){
+ const reveal=new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   if(!playing||motionQuery.matches||!entry.target.animate)continue;
+   const anim=entry.target.animate([{opacity:.35,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.2,.65,.25,1)'});
+   btn.addEventListener('click',()=>anim.cancel(),{once:true});
+  }
+ },{threshold:.08});
+ document.querySelectorAll('.rituals figure,#rows details,#collection summary,.visitGuide details,.owner,.planner').forEach(node=>reveal.observe(node));
+}
 </script></body></html>
