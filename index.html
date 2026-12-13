@@ -607,7 +607,7 @@ header .brand{display:flex;align-items:center;gap:12px;text-align:left}
   .hero{--sun:0% 23%;--water:95% 66%;--leaf:39% 103%}
   #services{--water:0% 5%;--sun:95% 68%}
 }
-</style></head><body id="top"><div id="reading" aria-hidden="true"></div><header><a class="brand" href="#top"><img src="kryz-lein.png" width="74" height="74" alt=""><span>Kryz Lein<small>Beauty &amp; Wellness Studio</small></span></a><nav><a href="#massage">Massage</a><a href="#services">Nail care</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">Plan a visit</a></nav></header><main><section class="hero"><div class="orbit" aria-hidden="true"><i></i></div><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">In-home massage &amp; nail care</span><h1>Unwind<br><em>at home.</em></h1><p>We bring massage, manicures and pedicures to your door. When your treatment ends, you’re already home.</p><a class="pill" href="#visit">Plan a visit</a><a class="outline" href="#massage">Explore treatments</a></div><button class="motion"></button></section>
+#draft #sendGuide{width:100%;margin:6px 0;font-size:15px;line-height:1.6}#draft #copyInquiry{width:100%;white-space:normal;line-height:1.35;padding:14px 12px;font-size:15px;text-align:center}</style></head><body id="top"><div id="reading" aria-hidden="true"></div><header><a class="brand" href="#top"><img src="kryz-lein.png" width="74" height="74" alt=""><span>Kryz Lein<small>Beauty &amp; Wellness Studio</small></span></a><nav><a href="#massage">Massage</a><a href="#services">Nail care</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">Plan a visit</a></nav></header><main><section class="hero"><div class="orbit" aria-hidden="true"><i></i></div><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">In-home massage &amp; nail care</span><h1>Unwind<br><em>at home.</em></h1><p>We bring massage, manicures and pedicures to your door. When your treatment ends, you’re already home.</p><a class="pill" href="#visit">Plan a visit</a><a class="outline" href="#massage">Explore treatments</a></div><button class="motion"></button></section>
 <section id="massage">
  <span class="caption">The massage guide</span>
  <h2>Find your rhythm</h2>
@@ -681,9 +681,10 @@ header .brand{display:flex;align-items:center;gap:12px;text-align:left}
  <a id="savePhoto" download="Kryz-Lein-inquiry.jpg" hidden>Save card</a>
  <p id="cardStatus" role="status"></p>
 </div>
-<button type="button" class="pill" id="copyInquiry">Copy inquiry</button>
+<p id="sendGuide">In Joiee Dela Cruz’s chat, paste your message and tap <strong>Send</strong>.</p>
+<button type="button" class="pill" id="copyInquiry">Copy &amp; open Messenger</button>
 <span id="copyState" role="status"></span>
-<a class="sendChat" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Open Messenger</a><button type="button" class="edit" id="revise">Edit choices</button>
+<a hidden class="sendChat" href="https://m.me/neelie.eioj" target="_blank" rel="noopener noreferrer">Open Messenger</a><button type="button" class="edit" id="revise">Edit choices</button>
 <p class="fallback">If Messenger doesn’t open, visit <a href="https://www.facebook.com/share/1QsCq6qdX4/" target="_blank" rel="noopener noreferrer">Joiee’s Facebook profile</a> and choose Message.</p>
  </div>
  <span class="status" role="status" id="status">Your inquiry goes to Joiee Dela Cruz. You’ll review it before sending.</span>
@@ -1265,7 +1266,7 @@ planner.onsubmit=event=>{
  element('draft').hidden=false;
  buildCard();
  clearCopy();
- feedback.textContent=referenceFile?'Share your card with Joiee Dela Cruz in Messenger, or save it and attach it in the chat.':'Copy your inquiry, open Messenger, then paste it into the chat with Joiee Dela Cruz and tap Send.';
+ feedback.textContent=referenceFile?'Save the card before opening Messenger if you want to attach your inspiration photo.':'';
  element('draft').scrollIntoView({block:'nearest'});
  element('copyInquiry').focus({preventScroll:true});
 };
@@ -1281,29 +1282,41 @@ element('revise').onclick=()=>{
 const copyButton=element('copyInquiry');
 const inquiry=element('message');
 const copyState=element('copyState');
+const directChat=document.querySelector('#draft .sendChat');
 function clearCopy(){
- copyButton.textContent='Copy inquiry';
+ directChat.hidden=true;
+ copyButton.textContent='Copy & open Messenger';
  copyState.textContent='';
 }
 inquiry.addEventListener('input',()=>{clearCopy();resetCard();if(referenceFile)cardTimer=setTimeout(buildCard,280)});
 copyButton.onclick=async()=>{
  const text=inquiry.value;
+ clearCopy();
  if(!text.trim()){
   copyState.textContent='Enter your inquiry first.';
   inquiry.focus();
   return;
  }
+ const current=()=>inquiry.value===text&&!element('draft').hidden;
  try{
   await navigator.clipboard.writeText(text);
-  if(inquiry.value!==text)return;
-  copyButton.textContent='Copied ✓';
-  copyState.textContent='Ready to paste into Messenger.';
  }catch{
+  if(!current())return;
   inquiry.focus();
   inquiry.select();
-  inquiry.setSelectionRange(0,inquiry.value.length);
-  copyState.textContent='Select the message and choose Copy on your device, then open Messenger.';
+  inquiry.setSelectionRange(0,text.length);
+  let copied=false;
+  try{copied=document.execCommand('copy')}catch{}
+  if(!copied){
+   copyState.textContent='Choose Copy on the selected message, then open Messenger and paste it into Joiee’s chat.';
+   directChat.hidden=false;
+   return;
+  }
  }
+ if(!current())return;
+ copyState.textContent='Copied. Paste into Joiee’s chat and tap Send.';
+ directChat.hidden=false;
+ window.location.assign(directChat.href);
 };
 const photoInput=element('reference');
 const picture=element('referencePreview');
