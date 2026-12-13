@@ -525,7 +525,7 @@ body.motionOff *,body.motionOff *:before,body.motionOff *:after{animation:none!i
  </div>
 </section>
 <section class="menu" id="services"><div class="top"><h2>Nail care at home</h2><div class="filters" aria-label="Filter services"></div></div><div class="menuGrid"><div><div id="rows"></div><details id="finishes"><summary>Gel or classic polish?</summary><p>Love changing colors often? Classic polish air-dries and is easy to remove at home. For a longer-wearing finish, choose gel. Each layer cures under a lamp, so there’s no drying time at the end. Mention existing gel when planning your visit so there’s time for removal.</p></details></div></div></section>
-<section id="inspo"><details id="collection"><summary>Explore nail art <small>Photo gallery</small></summary>
+<section id="inspo"><details id="collection"><summary>Explore nail art <small>18 looks</small></summary>
  <span class="caption">Nail art inspiration</span>
  <div class="top"><h2>A little inspiration</h2><button id="surprise" class="outline">Surprise me ✧</button></div>
  <p>Look closely at a detail you love. Save it with the heart, or try the palette in the Polish Lab.</p>
@@ -973,12 +973,24 @@ tilt.oninput=()=>{
 element('resetTilt').onclick=()=>{tilt.value=0;paintSet()};
 
 const looks=[
- {id:704815,title:'Garden Muse',category:'Botanical',color:'Sea Glass',art:'Floral',alt:'Green manicure with a leaf accent',note:'Pair a glossy green base with one fine botanical accent on each hand. Try the green palette with floral accents in the lab.'},
+ {id:704815,title:'Garden Muse',category:'Botanical',color:'Sea Glass',art:'Botanical',accent:'Mist',alt:'Green manicure with a leaf accent',note:'Pair a glossy green base with one fine botanical accent on each hand. Try a pale leaf motif over sea green in the lab.'},
  {id:13038494,title:'Soft French',category:'Minimal',color:'Pearl Dust',art:'French',alt:'Classic French tips on a natural base',note:'Ask for a sheer nude base and a narrow ivory line that follows the curve of each tip.'},
  {id:939835,title:'Rose Quartz',category:'Sparkle',color:'Blush',art:'Shimmer',alt:'Pink manicure with glitter accents',note:'Start with a soft pink base. Concentrate fine sparkle at the tips for a delicate fade.'},
  {id:34835291,title:'Petal Pop',category:'Botanical',color:'Blush',art:'Floral',alt:'Pink and blue floral nail art',note:'Choose a pastel base and small contrasting blossoms. Leave a few nails plain so the petals stand out.'},
  {id:13277178,title:'Confetti',category:'Playful',color:'Lunar Sage',art:'Speckle',alt:'Speckled nail art framed by green leaves',note:'Scatter tiny dots in contrasting colors over a pale base. Try a sage variation in the lab.'},
- {id:35491156,title:'Champagne Bloom',category:'Sparkle',color:'Pearl Dust',art:'Shimmer',alt:'Nude glitter manicure with floral detailing',note:'Combine a neutral base with champagne sparkle. Add a tiny flower on one accent nail for a special occasion.'}
+ {id:35491156,title:'Champagne Bloom',category:'Sparkle',color:'Pearl Dust',art:'Shimmer',alt:'Nude glitter manicure with floral detailing',note:'Combine a neutral base with champagne sparkle. Add a tiny flower on one accent nail for a special occasion.'},
+ {"id":35013068,"title":"Velvet Cherry","category":"Sparkle","color":"Merlot","art":"Shimmer","accent":"Pearl Dust","shape":"Oval","alt":"Burgundy nails with a fine metallic shimmer","note":"Pair deep burgundy with a fine champagne shimmer. Keep the remaining nails glossy for contrast."},
+ {"id":17471377,"title":"Peach Blossom","category":"Botanical","color":"Papaya","art":"Ombré","accent":"Porcelain","shape":"Square","alt":"Peach and white gradient nails with small flowers","note":"Blend peach into milky white at the tips. Add a tiny blossom to one or two nails."},
+ {"id":36207029,"title":"Gilded Pearl","category":"Minimal","color":"Pearl Dust","art":"French","accent":"Honey","shape":"Almond","alt":"Pearlescent neutral tips with gold accents","note":"Try a pearl base with a slim gold edge. A single gold detail adds texture without covering the natural tone."},
+ {"id":34871644,"title":"Ribbon Red","category":"Playful","color":"Cherry","art":"Waves","accent":"Porcelain","shape":"Almond","alt":"Red almond nails with curving white and red stripes","note":"Alternate glossy cherry red with flowing ribbons of white. Leave a little space between each curve."},
+ {"id":33566030,"title":"Beach Day","category":"Playful","color":"Poolside","art":"Floral","accent":"Butter","shape":"Square","alt":"Sky blue and yellow nails with small beach motifs","note":"Use a sky blue base with soft yellow accents. Try tiny flowers in the lab for a beach-inspired variation."},
+ {"id":16363470,"title":"Bare Glow","category":"Minimal","color":"Pearl Dust","art":"Shimmer","accent":"Honey","shape":"Almond","alt":"Nude almond nails with delicate touches of gold","note":"Choose a translucent nude and ask for a touch of gold on just a few nails."},
+ {"id":35137569,"title":"Emerald Garden","category":"Botanical","color":"Sea Glass","art":"Floral","accent":"Honey","shape":"Square","alt":"Green glitter nails with a gold flower accent","note":"Pair deep green with a gold flower on one feature nail. Add fine glitter to the green for extra depth."},
+ {"id":34835287,"title":"Pink Frost","category":"Sparkle","color":"Blush","art":"Shimmer","accent":"Lilac","shape":"Square","alt":"Pink square nails with lavender glitter tips","note":"Start with soft pink and build up lavender glitter toward the free edge."},
+ {"id":9329773,"title":"Citrus Grove","category":"Playful","color":"Lunar Sage","art":"Speckle","accent":"Butter","shape":"Almond","alt":"Yellow and sage almond nails with a patterned accent","note":"Alternate yellow and sage across the set. Try a speckled accent to bring the shades together."},
+ {"id":38784151,"title":"Golden Hour","category":"Sparkle","color":"Taupe","art":"Shimmer","accent":"Honey","shape":"Almond","alt":"Warm taupe manicure with gold glitter and rings","note":"Set warm taupe beside a fully glittered gold nail. Use fine shimmer for a softer version."},
+ {"id":34885842,"title":"Coral Petals","category":"Botanical","color":"Papaya","art":"Floral","accent":"Petal","shape":"Round","alt":"Coral pink manicure with pale floral accents","note":"Try a coral base and pale petals on a single nail. A short rounded shape keeps the design delicate."},
+ {"id":13277177,"title":"Pressed Ink","category":"Playful","color":"Lilac","art":"Speckle","accent":"Espresso","shape":"Squoval","alt":"Pastel nails with fine dark speckles and illustrations","note":"Mix sheer lavender and nude tones with tiny espresso flecks. Add a small ink illustration to a favorite nail."}
 ];
 const byId=id=>document.getElementById(id);
 const gallery=byId('gallery'), modal=byId('lookDialog');
@@ -1057,6 +1069,14 @@ function renderLooks(){
   const item=document.createElement('article');
   item.innerHTML='<button class="look"><span class="photo"><img loading="lazy"></span><strong></strong><small></small></button><button class="heart"></button>';
   const img=item.querySelector('img');
+  img.decoding='async';
+  img.sizes='(max-width:850px) 45vw, 400px';
+  img.srcset=[480,720,960].map(size=>photoUrl(look,size)+' '+size+'w').join(', ');
+  img.onerror=()=>{
+   img.onerror=null;
+   img.removeAttribute('srcset');
+   img.src=photoUrl(look,720);
+  };
   img.src=photoUrl(look,720);img.alt=look.alt;
   item.querySelector('strong').textContent=look.title;
   item.querySelector('small').textContent=look.category+' · '+look.color;
@@ -1074,7 +1094,8 @@ function renderLooks(){
  }
 }
 byId('tryLook').onclick=()=>{
- shade=current.color;accent='Porcelain';finish='Gel';
+ shade=current.color;accent=current.accent||'Porcelain';finish='Gel';
+ shape=current.shape||'Almond';
  setArt(current.art);
  dismissLook();
  lab.scrollIntoView();
