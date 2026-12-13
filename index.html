@@ -583,6 +583,30 @@ header .brand{display:flex;align-items:center;gap:12px;text-align:left}
  #visit .planner{margin-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.orbit i{display:none}}
+/* Filtered sunlight and shallow water. Keep the polish preview neutral. */
+.hero,#services,#visit{
+  --sun:14% 30%;--water:83% 18%;--leaf:62% 102%;
+  background:
+    radial-gradient(ellipse 36% 56% at 44% 34%,#fffef3ed,transparent),
+    radial-gradient(ellipse 52% 79% at var(--sun),#ffe1acb8,transparent),
+    radial-gradient(ellipse 54% 80% at var(--water),#78dac9a6,transparent),
+    radial-gradient(ellipse 58% 63% at var(--leaf),#b8da9db3,transparent),
+    linear-gradient(120deg,#fff8ee,#edf7e9 58%,#d9f0e6)
+}
+#services{--sun:86% 76%;--water:2% 18%;--leaf:19% 112%}
+#visit{--sun:8% 90%;--water:104% 3%;--leaf:99% 95%}
+#massage,#inspo{
+  background:radial-gradient(ellipse 52% 55% at 97% 50%,#c5ecdd99,transparent),
+    radial-gradient(ellipse 46% 70% at 0% 22%,#ffebc6a6,transparent),#fcfaf5
+}
+#polish .controls{
+  background:radial-gradient(ellipse 85% 36% at 5% 0%,#caefe2,transparent),
+    radial-gradient(ellipse 76% 29% at 92% 100%,#ffebc8,transparent),#faf8f3
+}
+@media(max-width:700px){
+  .hero{--sun:0% 23%;--water:95% 66%;--leaf:39% 103%}
+  #services{--water:0% 5%;--sun:95% 68%}
+}
 </style></head><body id="top"><div id="reading" aria-hidden="true"></div><header><a class="brand" href="#top"><img src="kryz-lein.png" width="74" height="74" alt=""><span>Kryz Lein<small>Beauty &amp; Wellness Studio</small></span></a><nav><a href="#massage">Massage</a><a href="#services">Nail care</a><a href="#inspo">Nail art</a><a href="#polish">Polish lab</a><a class="outline" href="#visit">Plan a visit</a></nav></header><main><section class="hero"><div class="orbit" aria-hidden="true"><i></i></div><canvas aria-hidden="true"></canvas><div class="intro"><span class="kicker">In-home massage &amp; nail care</span><h1>Unwind<br><em>at home.</em></h1><p>We bring massage, manicures and pedicures to your door. When your treatment ends, you’re already home.</p><a class="pill" href="#visit">Plan a visit</a><a class="outline" href="#massage">Explore treatments</a></div><button class="motion"></button></section>
 <section id="massage">
  <span class="caption">The massage guide</span>
